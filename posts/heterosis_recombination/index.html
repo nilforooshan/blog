@@ -19,7 +19,7 @@ $p_B^d$ is the breed B proportion in dam d (the dam of k).
 $p_B^s$ and $p_A^d$ are self-explanatory.">
 <meta name="author" content="Mohammad Ali Nilforooshan">
 <link rel="canonical" href="https://nilforooshan.github.io/blog/posts/heterosis_recombination/">
-<link crossorigin="anonymous" href="/blog/assets/css/stylesheet.f49d66caae9ea0fd43f21f29e71a8d3e284517ed770f2aa86fa012953ad3c9ef.css" integrity="sha256-9J1myq6eoP1D8h8p5xqNPihFF&#43;13Dyqob6ASlTrTye8=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/blog/assets/css/stylesheet.ed42a47c2de72c05bf93ef053b29fa2dd6f1838928545be0be357c9ab66f8ec6.css" integrity="sha256-7UKkfC3nLAW/k&#43;8FOyn6Ldbxg4koVFvgvjV8mrZvjsY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://nilforooshan.github.io/blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://nilforooshan.github.io/blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://nilforooshan.github.io/blog/favicon-32x32.png">
@@ -68,7 +68,7 @@ $p_B^s$ and $p_A^d$ are self-explanatory.">
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH0F7W96MC"></script>
       <script>
         var doNotTrack = false;
-        if ( false ) {
+        if ( true ) {
           var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
           var doNotTrack = (dnt == "1" || dnt == "yes");
         }
@@ -393,7 +393,7 @@ Consider the following pedigree.</p>
 <li>Animals with both parents unknown are considered purebred (including <em>O</em>) or F1 crossbred between two known (excluding <em>O</em>) breeds.</li>
 <li>Animals with one unknown parent, receive 0.5 <em>O</em> contribution from the unknown parent.</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped.init <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">data.frame</span>(
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped.init <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">data.frame</span>(
 </span></span><span style="display:flex;"><span>    ID <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span><span style="color:#f92672">:</span><span style="color:#ae81ff">10</span>,
 </span></span><span style="display:flex;"><span>    SIRE <span style="color:#f92672">=</span> <span style="color:#a6e22e">c</span>(<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">1</span>,<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">3</span>,<span style="color:#ae81ff">5</span>,<span style="color:#ae81ff">7</span>,<span style="color:#ae81ff">0</span>),
 </span></span><span style="display:flex;"><span>    DAM <span style="color:#f92672">=</span> <span style="color:#a6e22e">c</span>(<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">2</span>,<span style="color:#ae81ff">2</span>,<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">4</span>,<span style="color:#ae81ff">6</span>,<span style="color:#ae81ff">0</span>,<span style="color:#ae81ff">8</span>),
@@ -415,7 +415,7 @@ Consider the following pedigree.</p>
 10 10    0   8 0.25 0.250 0.500
 </code></pre><p>The first step is data preparation: bringing the sire and dam breed proportions ($s_A$, $s_B$, $d_A$, $d_B$) into each animal row.
 Here I use R, but the same logic can be implemented in other programming languages.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>brdcols <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">c</span>(<span style="color:#e6db74">&#34;A&#34;</span>, <span style="color:#e6db74">&#34;B&#34;</span>, <span style="color:#e6db74">&#34;O&#34;</span>)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>brdcols <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">c</span>(<span style="color:#e6db74">&#34;A&#34;</span>, <span style="color:#e6db74">&#34;B&#34;</span>, <span style="color:#e6db74">&#34;O&#34;</span>)
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">stopifnot</span>(<span style="color:#a6e22e">all</span>(<span style="color:#a6e22e">rowSums</span>(ped[,brdcols]) <span style="color:#f92672">==</span> <span style="color:#ae81ff">1</span>)) <span style="color:#75715e"># Check that breed proportions sum to 1</span>
 </span></span><span style="display:flex;"><span>brdcols <span style="color:#f92672">&lt;-</span> brdcols[brdcols <span style="color:#f92672">!=</span> <span style="color:#e6db74">&#34;O&#34;</span>] <span style="color:#75715e"># Breed O is not needed</span>
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">stopifnot</span>(<span style="color:#a6e22e">length</span>(brdcols) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">1</span>)
@@ -458,7 +458,7 @@ No edit is required, as these animals have no heterosis and no recombination to 
 Animal 6 is an F1 crossbred with both parents unknown.
 <code>sA</code> and <code>dB</code> for animal 6 are set to 1.</p>
 <p>The second step is calculating the heterosis coefficients.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped<span style="color:#f92672">$</span>hetAB <span style="color:#f92672">&lt;-</span> ped<span style="color:#f92672">$</span>sA <span style="color:#f92672">*</span> ped<span style="color:#f92672">$</span>dB <span style="color:#f92672">+</span> ped<span style="color:#f92672">$</span>sB <span style="color:#f92672">*</span> ped<span style="color:#f92672">$</span>dA
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped<span style="color:#f92672">$</span>hetAB <span style="color:#f92672">&lt;-</span> ped<span style="color:#f92672">$</span>sA <span style="color:#f92672">*</span> ped<span style="color:#f92672">$</span>dB <span style="color:#f92672">+</span> ped<span style="color:#f92672">$</span>sB <span style="color:#f92672">*</span> ped<span style="color:#f92672">$</span>dA
 </span></span><span style="display:flex;"><span>ped
 </span></span></code></pre></div><pre tabindex="0"><code>   DAM SIRE ID    A     B     O  sA   sB  dA  dB hetAB
 1    0    0  1 1.00 0.000 0.000 0.0 0.00 0.0 0.0  0.00
@@ -472,7 +472,7 @@ Animal 6 is an F1 crossbred with both parents unknown.
 5    0    7  9 0.25 0.125 0.625 0.5 0.25 0.0 0.0  0.00
 10   8    0 10 0.25 0.250 0.500 0.0 0.00 0.5 0.5  0.00
 </code></pre><p>The third and final step is calculating the recombination loss coefficient.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped<span style="color:#f92672">$</span>recombAB <span style="color:#f92672">&lt;-</span> (ped<span style="color:#f92672">$</span>sA <span style="color:#f92672">+</span> ped<span style="color:#f92672">$</span>dA)<span style="color:#f92672">*</span>(ped<span style="color:#f92672">$</span>sB <span style="color:#f92672">+</span> ped<span style="color:#f92672">$</span>dB) <span style="color:#f92672">-</span> ped<span style="color:#f92672">$</span>hetAB
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped<span style="color:#f92672">$</span>recombAB <span style="color:#f92672">&lt;-</span> (ped<span style="color:#f92672">$</span>sA <span style="color:#f92672">+</span> ped<span style="color:#f92672">$</span>dA)<span style="color:#f92672">*</span>(ped<span style="color:#f92672">$</span>sB <span style="color:#f92672">+</span> ped<span style="color:#f92672">$</span>dB) <span style="color:#f92672">-</span> ped<span style="color:#f92672">$</span>hetAB
 </span></span><span style="display:flex;"><span>ped
 </span></span></code></pre></div><pre tabindex="0"><code>   DAM SIRE ID    A     B     O  sA   sB  dA  dB hetAB recombAB
 1    0    0  1 1.00 0.000 0.000 0.0 0.00 0.0 0.0  0.00    0.000
@@ -488,7 +488,7 @@ Animal 6 is an F1 crossbred with both parents unknown.
 </code></pre><p>There may be more than two breeds involved.
 There are <em>n</em>(<em>n</em> - 1)/2 heterosis combinations for <em>n</em> breeds.
 Let&rsquo;s expand the code to accommodate more than two breeds via two &ldquo;for&rdquo; loops.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped <span style="color:#f92672">&lt;-</span> ped.init
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>ped <span style="color:#f92672">&lt;-</span> ped.init
 </span></span><span style="display:flex;"><span>brdcols <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">c</span>(<span style="color:#e6db74">&#34;A&#34;</span>, <span style="color:#e6db74">&#34;B&#34;</span>, <span style="color:#e6db74">&#34;O&#34;</span>)
 </span></span><span style="display:flex;"><span><span style="color:#a6e22e">stopifnot</span>(<span style="color:#a6e22e">all</span>(<span style="color:#a6e22e">rowSums</span>(ped[,brdcols]) <span style="color:#f92672">==</span> <span style="color:#ae81ff">1</span>)) <span style="color:#75715e"># Check that breed proportions sum to 1</span>
 </span></span><span style="display:flex;"><span>brdcols <span style="color:#f92672">&lt;-</span> brdcols[brdcols <span style="color:#f92672">!=</span> <span style="color:#e6db74">&#34;O&#34;</span>] <span style="color:#75715e"># Breed O is not needed</span>

@@ -17,7 +17,7 @@ qpdf file1.pdf --pages . 3-7 -- output.pdf
 Here, . refers to the current input file (file1.pdf). The result is saved in output.pdf.">
 <meta name="author" content="Mohammad Ali Nilforooshan">
 <link rel="canonical" href="https://nilforooshan.github.io/blog/posts/qpdf/">
-<link crossorigin="anonymous" href="/blog/assets/css/stylesheet.f49d66caae9ea0fd43f21f29e71a8d3e284517ed770f2aa86fa012953ad3c9ef.css" integrity="sha256-9J1myq6eoP1D8h8p5xqNPihFF&#43;13Dyqob6ASlTrTye8=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/blog/assets/css/stylesheet.ed42a47c2de72c05bf93ef053b29fa2dd6f1838928545be0be357c9ab66f8ec6.css" integrity="sha256-7UKkfC3nLAW/k&#43;8FOyn6Ldbxg4koVFvgvjV8mrZvjsY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://nilforooshan.github.io/blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://nilforooshan.github.io/blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://nilforooshan.github.io/blog/favicon-32x32.png">
@@ -66,7 +66,7 @@ Here, . refers to the current input file (file1.pdf). The result is saved in out
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH0F7W96MC"></script>
       <script>
         var doNotTrack = false;
-        if ( false ) {
+        if ( true ) {
           var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
           var doNotTrack = (dnt == "1" || dnt == "yes");
         }
@@ -277,31 +277,31 @@ It is not a rendering or viewing tool like <code>pdftk</code>, but a powerful ut
 <hr>
 <h2 id="1-extract-a-range-of-pages-from-file1pdf">1. Extract a Range of Pages from <code>file1.pdf</code><a hidden class="anchor" aria-hidden="true" href="#1-extract-a-range-of-pages-from-file1pdf">#</a></h2>
 <p>To extract pages 3 to 7 from <code>file1.pdf</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 3-7 -- output.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 3-7 -- output.pdf
 </span></span></code></pre></div><p>Here, <code>.</code> refers to the current input file (<code>file1.pdf</code>). The result is saved in <code>output.pdf</code>.</p>
 <p>To extract pages 3 to 7, 9 and 10 from <code>file1.pdf</code>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 3-7,9,10 -- output.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 3-7,9,10 -- output.pdf
 </span></span></code></pre></div><hr>
 <h2 id="2-rearrange-pages-in-file1pdf">2. Rearrange Pages in <code>file1.pdf</code><a hidden class="anchor" aria-hidden="true" href="#2-rearrange-pages-in-file1pdf">#</a></h2>
 <p>Suppose you want to reorder the pages of <code>file1.pdf</code> to appear in the order 5, 1, 3:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . <span style="color:#ae81ff">5</span> <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">3</span> -- reordered.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . <span style="color:#ae81ff">5</span> <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">3</span> -- reordered.pdf
 </span></span></code></pre></div><p>This command creates <code>reordered.pdf</code> with pages in the specified order.</p>
 <hr>
 <h2 id="3-combine-file1pdf-and-file2pdf-into-a-new-file">3. Combine <code>file1.pdf</code> and <code>file2.pdf</code> into a New File<a hidden class="anchor" aria-hidden="true" href="#3-combine-file1pdf-and-file2pdf-into-a-new-file">#</a></h2>
 <p>To merge all pages of <code>file1.pdf</code> and <code>file2.pdf</code> sequentially:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf --empty --pages file1.pdf file2.pdf -- combined.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf --empty --pages file1.pdf file2.pdf -- combined.pdf
 </span></span></code></pre></div><p>The <code>--empty</code> option starts with a blank PDF, into which all pages are inserted.</p>
 <hr>
 <h2 id="4-combine-a-range-of-pages-from-each-pdf">4. Combine a Range of Pages from Each PDF<a hidden class="anchor" aria-hidden="true" href="#4-combine-a-range-of-pages-from-each-pdf">#</a></h2>
 <p>Extract pages 2–4 from <code>file1.pdf</code> and pages 1–3 from <code>file2.pdf</code>, and merge them:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf --empty --pages file1.pdf 2-4 file2.pdf 1-3 -- subset_combined.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf --empty --pages file1.pdf 2-4 file2.pdf 1-3 -- subset_combined.pdf
 </span></span></code></pre></div><p>This creates <code>subset_combined.pdf</code> with selected page ranges.</p>
 <hr>
 <h2 id="5-remove-specific-pages">5. Remove Specific Pages<a hidden class="anchor" aria-hidden="true" href="#5-remove-specific-pages">#</a></h2>
 <p>To remove page 2 (keep pages 1 and 3 to the end):</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 1,3-r1 -- output.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 1,3-r1 -- output.pdf
 </span></span></code></pre></div><p>To remove pages 4 to 7 (keep pages 1–3 and 8 to the end):</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 1-3,8-r1 -- output.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --pages . 1-3,8-r1 -- output.pdf
 </span></span></code></pre></div><p>In both cases, <code>r1</code> represents the last page of the file.</p>
 <hr>
 <h2 id="additional-use-cases">Additional Use Cases<a hidden class="anchor" aria-hidden="true" href="#additional-use-cases">#</a></h2>
@@ -309,15 +309,15 @@ It is not a rendering or viewing tool like <code>pdftk</code>, but a powerful ut
 <ul>
 <li>
 <p><strong>Rotate pages</strong> (e.g., rotate page 1 by 90°):</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --rotate<span style="color:#f92672">=</span>+90:1 -- rotated.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --rotate<span style="color:#f92672">=</span>+90:1 -- rotated.pdf
 </span></span></code></pre></div></li>
 <li>
 <p><strong>Split all pages into individual files</strong> (requires scripting):</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --split-pages
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf file1.pdf --split-pages
 </span></span></code></pre></div></li>
 <li>
 <p><strong>Encrypt/Decrypt PDFs</strong>:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf --encrypt user-password owner-password <span style="color:#ae81ff">256</span> -- file1.pdf encrypted.pdf
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>qpdf --encrypt user-password owner-password <span style="color:#ae81ff">256</span> -- file1.pdf encrypted.pdf
 </span></span></code></pre></div></li>
 </ul>
 <hr>

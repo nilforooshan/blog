@@ -24,7 +24,7 @@ If TRUE (default) the 1st column of M is animal ID.
 Let&rsquo;s create an example genotype data frame for 10 genotypes and 20 SNPs, where the first column is animal ID.">
 <meta name="author" content="Mohammad Ali Nilforooshan">
 <link rel="canonical" href="https://nilforooshan.github.io/blog/posts/calcmaf/">
-<link crossorigin="anonymous" href="/blog/assets/css/stylesheet.f49d66caae9ea0fd43f21f29e71a8d3e284517ed770f2aa86fa012953ad3c9ef.css" integrity="sha256-9J1myq6eoP1D8h8p5xqNPihFF&#43;13Dyqob6ASlTrTye8=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/blog/assets/css/stylesheet.ed42a47c2de72c05bf93ef053b29fa2dd6f1838928545be0be357c9ab66f8ec6.css" integrity="sha256-7UKkfC3nLAW/k&#43;8FOyn6Ldbxg4koVFvgvjV8mrZvjsY=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://nilforooshan.github.io/blog/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://nilforooshan.github.io/blog/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://nilforooshan.github.io/blog/favicon-32x32.png">
@@ -73,7 +73,7 @@ Let&rsquo;s create an example genotype data frame for 10 genotypes and 20 SNPs, 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH0F7W96MC"></script>
       <script>
         var doNotTrack = false;
-        if ( false ) {
+        if ( true ) {
           var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
           var doNotTrack = (dnt == "1" || dnt == "yes");
         }
@@ -286,7 +286,7 @@ Let&rsquo;s create an example genotype data frame for 10 genotypes and 20 SNPs, 
 </div>
   </header> 
   <div class="post-content"><p>Here, I introduce an R function for calculating minor allele frequencies (MAF).</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>calcmaf <span style="color:#f92672">&lt;-</span> <span style="color:#66d9ef">function</span>(M, col1ID <span style="color:#f92672">=</span> <span style="color:#66d9ef">TRUE</span>) {
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span>calcmaf <span style="color:#f92672">&lt;-</span> <span style="color:#66d9ef">function</span>(M, col1ID <span style="color:#f92672">=</span> <span style="color:#66d9ef">TRUE</span>) {
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span>(col1ID) {
 </span></span><span style="display:flex;"><span>        maf <span style="color:#f92672">=</span> <span style="color:#a6e22e">colMeans</span>(M[,<span style="color:#ae81ff">-1</span>])<span style="color:#f92672">/</span><span style="color:#ae81ff">2</span>
 </span></span><span style="display:flex;"><span>    } <span style="color:#66d9ef">else</span> {
@@ -300,7 +300,7 @@ Let&rsquo;s create an example genotype data frame for 10 genotypes and 20 SNPs, 
 <code>col1ID</code> takes <code>TRUE</code> or <code>FALSE</code>.
 If <code>TRUE</code> (default) the 1st column of <code>M</code> is animal ID.</p>
 <p>Let&rsquo;s create an example genotype data frame for 10 genotypes and 20 SNPs, where the first column is animal ID.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span><span style="color:#a6e22e">set.seed</span>(<span style="color:#ae81ff">995</span>)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span><span style="color:#a6e22e">set.seed</span>(<span style="color:#ae81ff">995</span>)
 </span></span><span style="display:flex;"><span>M <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">matrix</span>(<span style="color:#a6e22e">c</span>(<span style="color:#a6e22e">sample</span>(<span style="color:#ae81ff">0</span><span style="color:#f92672">:</span><span style="color:#ae81ff">2</span>, <span style="color:#ae81ff">200</span>, replace <span style="color:#f92672">=</span> <span style="color:#66d9ef">TRUE</span>)), nrow <span style="color:#f92672">=</span> <span style="color:#ae81ff">10</span>)
 </span></span><span style="display:flex;"><span>(M <span style="color:#f92672">&lt;-</span> <span style="color:#a6e22e">as.data.frame</span>(<span style="color:#a6e22e">cbind</span>(<span style="color:#ae81ff">101</span><span style="color:#f92672">:</span><span style="color:#ae81ff">110</span>, M)))
 </span></span></code></pre></div><pre tabindex="0"><code>    V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21
@@ -315,11 +315,11 @@ If <code>TRUE</code> (default) the 1st column of <code>M</code> is animal ID.</p
 9  109  2  1  0  2  0  0  0  0   0   0   0   0   0   2   0   1   0   0   2   2
 10 110  2  2  0  2  0  0  1  0   0   1   0   1   1   2   0   1   1   2   0   2
 </code></pre><p>Now, calculate MAF:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span><span style="color:#a6e22e">calcmaf</span>(M) <span style="color:#75715e"># equivalent to calcmaf(M, col1ID = TRUE)</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span><span style="color:#a6e22e">calcmaf</span>(M) <span style="color:#75715e"># equivalent to calcmaf(M, col1ID = TRUE)</span>
 </span></span></code></pre></div><pre tabindex="0"><code> [1] 0.40 0.40 0.35 0.45 0.20 0.45 0.40 0.35 0.25 0.40 0.35 0.40 0.40 0.40 0.25
 [16] 0.45 0.30 0.45 0.40 0.50
 </code></pre><p>Suppose, we had a data frame, purely genotypes, where the first column was not animal ID (<code>M[,-1]</code>). Then:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-r" data-lang="r"><span style="display:flex;"><span><span style="color:#a6e22e">calcmaf</span>(M <span style="color:#f92672">=</span> M[,<span style="color:#ae81ff">-1</span>], col1ID <span style="color:#f92672">=</span> <span style="color:#66d9ef">FALSE</span>)
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-r" data-lang="r"><span style="display:flex;"><span><span style="color:#a6e22e">calcmaf</span>(M <span style="color:#f92672">=</span> M[,<span style="color:#ae81ff">-1</span>], col1ID <span style="color:#f92672">=</span> <span style="color:#66d9ef">FALSE</span>)
 </span></span></code></pre></div><pre tabindex="0"><code> [1] 0.40 0.40 0.35 0.45 0.20 0.45 0.40 0.35 0.25 0.40 0.35 0.40 0.40 0.40 0.25
 [16] 0.45 0.30 0.45 0.40 0.50
 </code></pre>
